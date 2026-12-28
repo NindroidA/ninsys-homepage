@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.15] - 2026-12-27
+
+### Changed
+
+- **In-range dependency updates**, lockfile-only: react and react-dom 19.2.3 →
+  19.3.1, framer-motion 13.1.1 → 13.5.1, TanStack Query 5.101.0 → 5.108.9,
+  tailwind-merge 3.4.0 → 3.7.3, tailwindcss 4.3.0 → 4.3.5, vite 8.3.8 → 8.4.5,
+  `@vitejs/plugin-react` 6.1.0 → 6.4.0, postcss 8.5.29 → 8.5.35, and the type
+  packages.
+- Held back: lucide-react 1.96 redraws 5 icons the site uses, and Biome 2.6
+  needs formatting changes in this repo first.
+
+### Fixed
+
+- The skill vials on `/about` no longer log an invalid SVG path error to the
+  console while they load (fixed in framer-motion).
+
 ## [2.3.14] - 2026-12-27
 
 ### Security
