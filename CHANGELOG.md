@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.14] - 2026-12-27
+
+### Security
+
+- **vite 8.3.4 → 8.3.8 and react-router-dom 7.18.4 → 7.18.8**, a lockfile-only
+  bump inside the existing ranges that clears all 3 `bun audit` findings.
+  - vite: GHSA-p4f5-76q4-ffq7 (critical), remote code execution through a dev
+    server that's reachable from the network. `vite.config.ts` sets
+    `host: true`, so `bun run dev` was exposed to the LAN. The built site isn't
+    affected. Run `bun install` in every clone to get the fix.
+  - react-router: GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj (high). Both are
+    in server rendering and data loading, which this SPA doesn't use.
+
 ## [2.3.13] - 2026-11-16
 
 ### Added
