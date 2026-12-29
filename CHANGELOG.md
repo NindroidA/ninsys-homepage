@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.16] - 2026-12-28
+
+### Changed
+
+- **Renovate can work here now.** Its shared rules moved to the public
+  `NindroidA/renovate-config`, because Renovate can't read a private preset from
+  a public repo. That's why it never opened a PR. Bun, GitHub Actions and Biome
+  updates merge and deploy by themselves when CI is green. Updates inside a
+  package's version range come once a month in one `bun.lock` refresh, which
+  waits for a person.
+- `bunfig.toml`: `bun install` skips releases younger than 3 days.
+- React, lucide-react and Biome use `~` ranges, so a `bun.lock` refresh can't
+  bring in the versions that 2.3.15 held back. Renovate proposes those in their
+  own PRs. Installed versions don't change.
+
 ## [2.3.15] - 2026-12-27
 
 ### Changed

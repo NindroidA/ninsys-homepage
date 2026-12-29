@@ -1,0 +1,4 @@
+[install]
+# Only install releases that are at least 3 days old, in seconds. Renovate applies the same rule to its own PRs,
+# but can't when Bun rebuilds bun.lock.
+minimumReleaseAge = 259200

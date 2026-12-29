@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>NindroidA/repo-ops:renovate-preset"],
+  "extends": ["github>NindroidA/renovate-config"],
   "packageRules": [
     {
       "description": "Deliberate migrations, carried over from dependabot.yml's ignores: no major PR until it's requested from the Dependency Dashboard",
@@ -15,11 +15,23 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Dev dependencies minor/patch in one PR, keeping the migration packages out of it (dependabot.yml's dev-dependencies group)",
+      "description": "Dev dependencies minor/patch in one PR, keeping the migration packages out of it (dependabot.yml's dev-dependencies group). Biome too: a minor can fail CI until the code is reformatted, which would block the group",
       "matchDepTypes": ["devDependencies"],
-      "matchPackageNames": ["!tailwindcss", "!typescript", "!vite", "!@vitejs/plugin-react"],
+      "matchPackageNames": [
+        "!tailwindcss",
+        "!typescript",
+        "!vite",
+        "!@vitejs/plugin-react",
+        "!@biomejs/biome"
+      ],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "dev dependencies"
+    },
+    {
+      "description": "Icons get their own PR: a new version can redraw icons the site uses, so Andrew looks first",
+      "matchPackageNames": ["lucide-react"],
+      "groupName": "lucide-react",
+      "automerge": false
     },
     {
       "description": "React and its types move together (dependabot.yml's react group). After the dev group so @types/react lands here",
