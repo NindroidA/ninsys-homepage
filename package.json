@@ -1,6 +1,6 @@
 {
   "name": "ninsys-homepage",
-  "version": "2.3.16",
+  "version": "2.3.17",
   "type": "module",
   "packageManager": "bun@1.3.13",
   "engines": {
